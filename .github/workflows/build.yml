@@ -1,0 +1,30 @@
+name: Build iOS Geode Mod
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build iOS
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          target: iOS
+          sdk: given
+          build-config: Release
+          use-lto: false
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jukebox-startpos-sync-ios
+          path: ${{ steps.build.outputs.build-output }}

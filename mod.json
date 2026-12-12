@@ -1,0 +1,52 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "ios": "2.2091"
+  },
+  "id": "custom.jukebox-startpos-sync",
+  "name": "Jukebox StartPos Sync",
+  "version": "v1.0.0",
+  "developer": "Custom",
+  "description": "Keeps Jukebox NONG songs synced when spawning or switching StartPos positions on iOS.",
+  "tags": [
+    "music",
+    "utility",
+    "bugfix"
+  ],
+  "dependencies": {
+    "fleym.nongd": {
+      "version": ">=3.0.0",
+      "importance": "suggested"
+    }
+  },
+  "settings": {
+    "enabled": {
+      "name": "Enable StartPos Sync",
+      "description": "Automatically syncs music, including Jukebox NONGs, when playing from a StartPos.",
+      "type": "bool",
+      "default": true
+    },
+    "continuous-sync": {
+      "name": "Continuous Drift Correction",
+      "description": "Re-syncs the track during a StartPos run if it drifts.",
+      "type": "bool",
+      "default": true
+    },
+    "drift-threshold-ms": {
+      "name": "Drift Threshold (ms)",
+      "description": "Minimum difference before the audio is snapped back into sync.",
+      "type": "int",
+      "default": 45,
+      "min": 15,
+      "max": 250
+    },
+    "sync-offset-ms": {
+      "name": "Manual Song Offset (ms)",
+      "description": "Extra offset for NONG files with different intro silence.",
+      "type": "int",
+      "default": 0,
+      "min": -2000,
+      "max": 2000
+    }
+  }
+}
