@@ -28,7 +28,7 @@
     },
     "continuous-sync": {
       "name": "Continuous Drift Correction",
-      "description": "Re-syncs the track during a StartPos run if it drifts.",
+      "description": "Re-syncs the track during a StartPos run if it drifts. Jukebox start offsets are detected automatically.",
       "type": "bool",
       "default": true
     },
